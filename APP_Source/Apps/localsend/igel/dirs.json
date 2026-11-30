@@ -1,6 +1,6 @@
 [
     {
-      "path": "/userhome/.local/share/localsend_app",
+      "path": "/userhome/.local/share/org.localsend.localsend_app",
       "persistent": true,
       "owner": "777:100"
     }
