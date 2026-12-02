@@ -7,6 +7,11 @@ Remote access screen and file sharing to your desktop.
 - Determine latest Remmina version [GitLab](https://gitlab.com/Remmina/Remmina/-/releases)
 - Determine latest FreeRDP version [GitHub](https://github.com/FreeRDP/FreeRDP/releases)
 
+## Compiled version remmina.tar.bz2
+
+- Remmina version: 1.4.44
+- FreeRDP version: 3.34.0
+
 ## Use Docker to compile the latest version of Remmina and FreeRDP
 
 Summary of steps:
