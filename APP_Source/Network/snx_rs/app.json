@@ -1,0 +1,23 @@
+{
+  "categories": [
+    "Miscellaneous"
+  ],
+  "icons": {
+    "app": "app.svg",
+    "monochrome": "monochrome.svg"
+  },
+  "name": "snx_rs",
+  "author": "The IGEL community",
+  "vendor": "snx_rs",
+  "rw_partition": {
+    "size": "small",
+    "flags": [
+      "prefer_btrfs"
+    ]
+  },
+  "release": "",
+  "summary": {
+    "en": "snx-rs Open Source Client for Check Point VPN Tunnels (Community)"
+  },
+  "version": "6.7.1+1.6"
+}

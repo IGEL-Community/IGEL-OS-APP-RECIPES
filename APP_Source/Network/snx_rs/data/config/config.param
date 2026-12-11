@@ -1,0 +1,17 @@
+<sessions>
+	<snx_rs%>
+		extends_base=<sessions.base%>
+		node_action=<wm_postsetup>
+	</snx_rs%>
+  <snx_rs0>
+		<name_localized>
+			displayname[en_us]=<snx-rs>
+		</name_localized>
+		<icon>
+            value=</services/snx_rs/.icons/app.svg>
+		</icon>
+		<type>
+			displayname[en_us]=<Misc>
+		</type>
+  </snx_rs0>
+</sessions>

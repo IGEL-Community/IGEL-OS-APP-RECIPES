@@ -1,0 +1,14 @@
+[Unit]
+Description=SNX-RS VPN client
+Wants=igel-network-online.target
+After=igel-network-online.target
+
+[Service]
+Type=simple
+ExecStartPre=/bin/bash /services/snx_rs/config/bin/snx_rs-postinst.sh
+ExecStart=/usr/bin/snx-rs -m command -l info
+Restart=on-failure
+RestartPreventExitStatus=1 2 255
+
+[Install]
+WantedBy=multi-user.target
