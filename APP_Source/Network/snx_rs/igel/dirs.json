@@ -1,0 +1,8 @@
+[
+  {
+    "path": "/userhome/.config/snx-rs",
+    "persistent": true,
+    "owner": "777:100",
+    "permissions": "755"
+  }
+]

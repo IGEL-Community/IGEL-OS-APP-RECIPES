@@ -1,0 +1,3 @@
+#!/bin/bash
+
+/services/snx_rs/usr/bin/snx-rs-gui --no-tray

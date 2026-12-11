@@ -1,0 +1,10 @@
+[
+  {
+    "source": ".*",
+    "excludes": [
+      "lib/systemd.*",
+      "usr/share/applications.*"
+    ],
+    "strip": false
+  }
+]
