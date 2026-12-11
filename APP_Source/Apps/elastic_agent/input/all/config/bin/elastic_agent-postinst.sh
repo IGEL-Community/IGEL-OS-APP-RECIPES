@@ -32,6 +32,11 @@ should_restart_endpoint=false
 mkdir -pv "$symlink_dir"
 ln -svf "$new_agent_dir/elastic-agent" "$default_symlink"
 
+mkdir -pv /opt/Elastic/Agent
+mkdir -pv /opt/Elastic/Endpoint
+ln -svf /services_rw/elastic_agent/opt/Elastic/Agent /opt/Elastic/Agent
+ln -svf /services_rw/elastic_agent/opt/Elastic/Endpoint /opt/Elastic/Endpoint
+
 $new_agent_dir/elastic-agent apply-flavor
 
 FLEET_URL=$(getsysvalue app.elastic_agent.config.url)
