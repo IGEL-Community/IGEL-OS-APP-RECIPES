@@ -4,5 +4,11 @@
     "persistent": true,
     "owner": "0:0",
     "permissions": "755"
+  },
+  {
+    "path": "/opt/Elastic/Endpoint",
+    "persistent": true,
+    "owner": "0:0",
+    "permissions": "755"
   }
 ]
