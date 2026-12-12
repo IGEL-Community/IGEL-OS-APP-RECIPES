@@ -33,7 +33,8 @@ mkdir -pv "$symlink_dir"
 ln -svf "$new_agent_dir/elastic-agent" "$default_symlink"
 
 mkdir -pv /opt/Elastic
-ln -svf /services_rw/elastic_agent/opt/Elastic/Agent /opt/Elastic/Agent
+#ln -svf /services_rw/elastic_agent/opt/Elastic/Agent /opt/Elastic/Agent
+ln -svf /services/elastic_agent/opt/Elastic/Agent /opt/Elastic/Agent
 ln -svf /services_rw/elastic_agent/opt/Elastic/Endpoint /opt/Elastic/Endpoint
 
 $new_agent_dir/elastic-agent apply-flavor
@@ -50,6 +51,10 @@ if [ -n "$FLEET_URL" ] && [ -n "$ENROLLMENT_TOKEN" ]; then
   #
   if [ ! -f /services_rw/elastic_agent/enrolled ]; then
     echo "Elastic Agent is not enrolled, enrolling now..."
+    #export Environment="GODEBUG='madvdontneed=1'"
+    #export Environment="BEAT_CONFIG_OPTS=-c /etc/elastic-agent/elastic-agent.yml"
+    #/services/elastic_agent/usr/bin/elastic-agent run --environment systemd $BEAT_CONFIG_OPTS
+    #/services/elastic_agent/usr/bin/elastic-agent run $BEAT_CONFIG_OPTS
     $new_agent_dir/elastic-agent enroll \
       --url=$FLEET_URL \
       --enrollment-token=$ENROLLMENT_TOKEN
@@ -59,7 +64,7 @@ if [ -n "$FLEET_URL" ] && [ -n "$ENROLLMENT_TOKEN" ]; then
     echo "Copy the changed files into /services_rw/elastic_agent/changed-files"
     cp -av /services/elastic_agent/opt/Elastic/Agent/elastic-agent.yml \
           /services_rw/elastic_agent/changed-files
-    cp -av /services/elastic_agent/opt/Elastic/Agent/opt/Elastic/Agent/fleet.enc \
+    cp -av /services/elastic_agent/opt/Elastic/Agent/fleet.enc \
           /services_rw/elastic_agent/changed-files
   else
     echo "Need to copy the changed files back into /services/elastic_agent/opt/Elastic/Agent"
