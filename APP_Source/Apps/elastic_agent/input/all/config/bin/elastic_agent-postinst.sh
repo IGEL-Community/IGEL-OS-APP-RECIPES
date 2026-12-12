@@ -23,27 +23,41 @@ commit_hash="${INFO##*-}"
 symlink_dir="/usr/share/elastic-agent/bin"
 new_agent_dir="/var/lib/elastic-agent/data/elastic-agent-$version_dir-$commit_hash"
 new_endpoint_component_bin="$new_agent_dir/components/endpoint-security"
+agent_ro_dir="/services/elastic_agent"
+agent_rw_dir="/services_rw/elastic_agent"
 
 default_symlink="/usr/share/elastic-agent/bin/elastic-agent"
 
 SERVICE_NAME="ElasticEndpoint"
 should_restart_endpoint=false
 
+src_dir="${agent_ro_dir}${new_agent_dir}"
+dst_dir="${agent_rw_dir}${new_agent_dir}"
+
+if [ ! -d "$dst_dir" ]; then
+  echo "Started - Copying Elastic Agent to $dst_dir..."
+  mkdir -pv "$(dirname "$dst_dir")" || exit 1
+  cp -av "$src_dir" "$dst_dir" || exit 1
+  mv -v "$src_dir" "${src_dir}.bak" || exit 1
+  echo "cp /etc/elastic-agent/* /services_rw/elastic_agent/var/lib/elastic-agent"
+  cp -av /etc/elastic-agent/* /services_rw/elastic_agent/var/lib/elastic-agent
+  echo "Finished - Copying Elastic Agent to $dst_dir..."
+fi
+
+echo "Linking $agent_rw_dir/var/lib/elastic-agent to /var/lib/elastic-agent"
+ln -svf $agent_rw_dir/var/lib/elastic-agent /var/lib/elastic-agent
+
+echo "Linking $agent_rw_dir/var/lib/elastic-agent to $agent_ro_dir/var/lib/elastic-agent"
+ln -svf $agent_rw_dir/var/lib/elastic-agent $agent_ro_dir/var/lib/elastic-agent
+
 mkdir -pv "$symlink_dir"
 ln -svf "$new_agent_dir/elastic-agent" "$default_symlink"
-
-mkdir -pv /opt/Elastic
-#ln -svf /services_rw/elastic_agent/opt/Elastic/Agent /opt/Elastic/Agent
-ln -svf /services/elastic_agent/opt/Elastic/Agent /opt/Elastic/Agent
-ln -svf /services_rw/elastic_agent/opt/Elastic/Endpoint /opt/Elastic/Endpoint
 
 $new_agent_dir/elastic-agent apply-flavor
 
 FLEET_URL=$(getsysvalue app.elastic_agent.config.url)
 ENROLLMENT_TOKEN=$(getsysvalue app.elastic_agent.config.enrollment-token)
 
-echo "cp /etc/elastic-agent/* /services/elastic_agent/var/lib/elastic-agent"
-cp -av /etc/elastic-agent/* /services/elastic_agent/var/lib/elastic-agent
 
 if [ -n "$FLEET_URL" ] && [ -n "$ENROLLMENT_TOKEN" ]; then
   #
@@ -51,27 +65,10 @@ if [ -n "$FLEET_URL" ] && [ -n "$ENROLLMENT_TOKEN" ]; then
   #
   if [ ! -f /services_rw/elastic_agent/enrolled ]; then
     echo "Elastic Agent is not enrolled, enrolling now..."
-    #export Environment="GODEBUG='madvdontneed=1'"
-    #export Environment="BEAT_CONFIG_OPTS=-c /etc/elastic-agent/elastic-agent.yml"
-    #/services/elastic_agent/usr/bin/elastic-agent run --environment systemd $BEAT_CONFIG_OPTS
-    #/services/elastic_agent/usr/bin/elastic-agent run $BEAT_CONFIG_OPTS
     $new_agent_dir/elastic-agent enroll \
       --url=$FLEET_URL \
       --enrollment-token=$ENROLLMENT_TOKEN
     echo $(date) > /services_rw/elastic_agent/enrolled
-    echo "mkdir -pv /services_rw/elastic_agent/changed-files"
-    mkdir -pv /services_rw/elastic_agent/changed-files
-    echo "Copy the changed files into /services_rw/elastic_agent/changed-files"
-    cp -av /services/elastic_agent/opt/Elastic/Agent/elastic-agent.yml \
-          /services_rw/elastic_agent/changed-files
-    cp -av /services/elastic_agent/opt/Elastic/Agent/fleet.enc \
-          /services_rw/elastic_agent/changed-files
-  else
-    echo "Need to copy the changed files back into /services/elastic_agent/opt/Elastic/Agent"
-    cp -av /services_rw/elastic_agent/changed-files/elastic-agent.yml \
-           /services/elastic_agent/opt/Elastic/Agent
-    cp -av /services_rw/elastic_agent/changed-files/fleet.enc \
-           /services/elastic_agent/opt/Elastic/Agent/opt/Elastic/Agent
   fi
 fi
 
