@@ -38,8 +38,8 @@ if [ ! -d "$dst_dir" ]; then
   echo "Started - Copying Elastic Agent to $dst_dir..."
   mkdir -pv "$(dirname "$dst_dir")" || exit 1
   cp -av "$src_dir" "$dst_dir" || exit 1
-  echo "cp /etc/elastic-agent/* /services_rw/elastic_agent/var/lib/elastic-agent"
-  cp -a /etc/elastic-agent/* /services_rw/elastic_agent/var/lib/elastic-agent
+  #echo "cp /etc/elastic-agent/* /services_rw/elastic_agent/var/lib/elastic-agent"
+  #cp -a /etc/elastic-agent/* /services_rw/elastic_agent/var/lib/elastic-agent
   echo "Finished - Copying Elastic Agent to $dst_dir..."
 fi
 
@@ -74,5 +74,13 @@ if [ -n "$FLEET_URL" ] && [ -n "$ENROLLMENT_TOKEN" ]; then
     echo $(date) > /services_rw/elastic_agent/enrolled
   fi
 fi
+
+echo "Copying fleet.enc to /etc/elastic-agent/fleet.enc"
+rm -fv /etc/elastic-agent/fleet.enc
+cp -v /services_rw/elastic_agent/var/lib/elastic-agent/fleet.enc /etc/elastic-agent/fleet.enc
+
+echo "Copying elastic-agent.yml to /etc/elastic-agent/elastic-agent.yml"
+rm -fv /etc/elastic-agent/elastic-agent.yml
+cp -v /services_rw/elastic_agent/var/lib/elastic-agent/elastic-agent.yml /etc/elastic-agent/elastic-agent.yml
 
 echo "Finished"
