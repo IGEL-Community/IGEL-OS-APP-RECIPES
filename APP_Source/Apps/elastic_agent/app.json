@@ -10,7 +10,7 @@
   "author": "The IGEL community",
   "vendor": "Elastic",
   "rw_partition": {
-    "size": 3000000,
+    "size": 6000000,
     "flags": [
       "allow_execute",
       "prefer_btrfs"
@@ -20,5 +20,5 @@
   "summary": {
     "en": "Elastic Agent (Community)"
   },
-  "version": "9.5.7+1.4"
+  "version": "9.5.7+1.5"
 }

@@ -6,7 +6,7 @@ Elastic Agent - single, unified way to add monitoring for logs, metrics, and oth
 
 ## [Download Elastic Agent](https://www.elastic.co/downloads/elastic-agent) DEB file and rename as `elastic-agent-amd64.deb`
 
-Tested with: `elastic-agent-9.5.3-amd64.deb`
+Tested with: `elastic-agent-9.5.7-amd64.deb`
 
 ## [Fleet and Elastic Agent Guide](https://www.elastic.co/docs/reference/fleet)
 
@@ -20,7 +20,7 @@ Tested with: `elastic-agent-9.5.3-amd64.deb`
 ## Files the registration and setup information is stored in
 
 ```bash
-/opt/Elastic/Agent/
+/var/lib/elastic-agent/
 ├── elastic-agent.yml     # Main configuration
 ├── fleet.enc             # Encrypted Fleet credentials/config
 ```
