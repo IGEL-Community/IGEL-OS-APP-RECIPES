@@ -38,11 +38,13 @@ if [ ! -d "$dst_dir" ]; then
   echo "Started - Copying Elastic Agent to $dst_dir..."
   mkdir -pv "$(dirname "$dst_dir")" || exit 1
   cp -av "$src_dir" "$dst_dir" || exit 1
-  mv -v "$src_dir" ".${src_dir}" || exit 1
   echo "cp /etc/elastic-agent/* /services_rw/elastic_agent/var/lib/elastic-agent"
   cp -av /etc/elastic-agent/* /services_rw/elastic_agent/var/lib/elastic-agent
   echo "Finished - Copying Elastic Agent to $dst_dir..."
 fi
+
+echo "Moving $src_dir to .$src_dir"
+mv -v "$src_dir" ".${src_dir}" || exit 1
 
 echo "Linking $agent_rw_dir/var/lib/elastic-agent to /var/lib/elastic-agent"
 ln -svf $agent_rw_dir/var/lib/elastic-agent /var/lib/elastic-agent
