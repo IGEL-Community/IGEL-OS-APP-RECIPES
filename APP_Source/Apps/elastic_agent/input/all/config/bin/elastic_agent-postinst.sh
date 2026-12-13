@@ -37,9 +37,8 @@ dst_dir="${agent_rw_dir}${new_agent_dir}"
 if [ ! -d "$dst_dir" ]; then
   echo "Started - Copying Elastic Agent to $dst_dir..."
   mkdir -pv "$(dirname "$dst_dir")" || exit 1
-  cp -av "$src_dir" "$dst_dir" || exit 1
-  #echo "cp /etc/elastic-agent/* /services_rw/elastic_agent/var/lib/elastic-agent"
-  #cp -a /etc/elastic-agent/* /services_rw/elastic_agent/var/lib/elastic-agent
+  cp -a "$src_dir" "$dst_dir" || exit 1
+  cp -v /etc/elastic-agent/elastic-agent.yml /services_rw/elastic_agent/var/lib/elastic-agent
   echo "Finished - Copying Elastic Agent to $dst_dir..."
 fi
 
@@ -61,26 +60,29 @@ $new_agent_dir/elastic-agent apply-flavor
 FLEET_URL=$(getsysvalue app.elastic_agent.config.url)
 ENROLLMENT_TOKEN=$(getsysvalue app.elastic_agent.config.enrollment-token)
 
-
 if [ -n "$FLEET_URL" ] && [ -n "$ENROLLMENT_TOKEN" ]; then
   #
   # If enrolling into Fleet, then need to figure out how to handle the changed files / folders after enrollment.
   #
   if [ ! -f /services_rw/elastic_agent/enrolled ]; then
     echo "Elastic Agent is not enrolled, enrolling now..."
+    ls -al /etc/elastic-agent
     $new_agent_dir/elastic-agent enroll \
       --url=$FLEET_URL \
       --enrollment-token=$ENROLLMENT_TOKEN
     echo $(date) > /services_rw/elastic_agent/enrolled
+    ls -al /etc/elastic-agent
+    echo "Copying fleet.enc to /etc/elastic-agent/fleet.enc"
+    cp -v /etc/elastic-agent/fleet.enc /services_rw/elastic_agent/var/lib/elastic-agent/fleet.enc
+    echo "Copying elastic-agent.yml to /etc/elastic-agent/elastic-agent.yml"
+    cp -v /services_rw/elastic_agent/var/lib/elastic-agent/elastic-agent.yml /etc/elastic-agent/elastic-agent.yml
   fi
 fi
 
 echo "Copying fleet.enc to /etc/elastic-agent/fleet.enc"
-rm -fv /etc/elastic-agent/fleet.enc
 cp -v /services_rw/elastic_agent/var/lib/elastic-agent/fleet.enc /etc/elastic-agent/fleet.enc
 
 echo "Copying elastic-agent.yml to /etc/elastic-agent/elastic-agent.yml"
-rm -fv /etc/elastic-agent/elastic-agent.yml
 cp -v /services_rw/elastic_agent/var/lib/elastic-agent/elastic-agent.yml /etc/elastic-agent/elastic-agent.yml
 
 echo "Finished"
