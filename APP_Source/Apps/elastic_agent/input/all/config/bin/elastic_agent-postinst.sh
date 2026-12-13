@@ -47,6 +47,7 @@ echo "Moving $agent_ro_dir/var/lib/elastic-agent $agent_ro_dir/var/lib/elastic-a
 mv -v $agent_ro_dir/var/lib/elastic-agent $agent_ro_dir/var/lib/elastic-agent.bak
 
 echo "Linking $agent_rw_dir/var/lib/elastic-agent to /var/lib/elastic-agent"
+mv -v /var/lib/elastic-agent /var/lib/elastic-agent.bak
 ln -svf $agent_rw_dir/var/lib/elastic-agent /var/lib/elastic-agent
 
 echo "Linking $agent_rw_dir/var/lib/elastic-agent to $agent_ro_dir/var/lib/elastic-agent"
