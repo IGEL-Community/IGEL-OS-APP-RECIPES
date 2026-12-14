@@ -9,7 +9,7 @@ After=igel-network-online.target
 UMask=0027
 Environment="GODEBUG='madvdontneed=1'"
 Environment="BEAT_CONFIG_OPTS=-c /etc/elastic-agent/elastic-agent.yml"
-ExecStartPre=/services/elastic_agent/usr/bin/elastic-agent apply-flavor
+ExecStart=/bin/bash /services/elastic_agent/config/bin/elastic_agent-postinst.sh
 ExecStart=/services/elastic_agent/usr/bin/elastic-agent run --environment systemd $BEAT_CONFIG_OPTS
 Restart=always
 

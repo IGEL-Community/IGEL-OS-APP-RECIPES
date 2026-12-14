@@ -6,7 +6,7 @@ After=elastic-agent.service
 
 [Service]
 
-ExecStart=/bin/bash /services/elastic_agent/config/bin/elastic_agent-postinst.sh
+ExecStart=/bin/bash /services/elastic_agent/config/bin/elastic_agent-enroll.sh
 
 [Install]
 WantedBy=multi-user.target
