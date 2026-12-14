@@ -1,0 +1,12 @@
+[Unit]
+Description=Elastic Agent - single, unified way to add monitoring for logs, metrics, and other types of data to a host.
+Documentation=https://www.elastic.co/elastic-agent
+Wants=elastic-agent.service
+After=elastic-agent.service
+
+[Service]
+
+ExecStart=/bin/bash /services/elastic_agent/config/bin/elastic_agent-postinst.sh
+
+[Install]
+WantedBy=multi-user.target
