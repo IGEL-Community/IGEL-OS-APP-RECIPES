@@ -67,6 +67,7 @@ if [ -n "$FLEET_URL" ] && [ -n "$ENROLLMENT_TOKEN" ]; then
   if [ ! -f /services_rw/elastic_agent/enrolled ]; then
     echo "Elastic Agent is not enrolled, enrolling now..."
     ls -al /etc/elastic-agent
+    cp -v /etc/elastic-agent/* /services/elastic_agent/var/lib/elastic-agent
     $new_agent_dir/elastic-agent enroll \
       --url=$FLEET_URL \
       --enrollment-token=$ENROLLMENT_TOKEN
