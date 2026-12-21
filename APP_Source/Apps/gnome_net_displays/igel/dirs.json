@@ -1,0 +1,12 @@
+[
+    {
+      "path": "/userhome/.config/gnome-network-displays",
+      "persistent": true,
+      "owner": "777:100"
+    },
+    {
+      "path": "/userhome/.cache/gnome-network-displays",
+      "persistent": true,
+      "owner": "777:100"
+    }
+]

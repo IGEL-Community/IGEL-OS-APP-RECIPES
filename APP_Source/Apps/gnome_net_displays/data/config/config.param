@@ -1,0 +1,17 @@
+<sessions>
+	<gnome_network_displays%>
+		extends_base=<sessions.base%>
+		node_action=<wm_postsetup>
+	</gnome_network_displays%>
+  <gnome_network_displays0>
+		<name_localized>
+			displayname[en_us]=<GNOME Network Displays>
+		</name_localized>
+		<icon>
+            value=</services/gnome_network_displays/.icons/app.svg>
+		</icon>
+		<type>
+			displayname[en_us]=<Misc>
+		</type>
+  </gnome_network_displays0>
+</sessions>
