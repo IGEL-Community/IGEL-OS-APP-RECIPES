@@ -1,0 +1,227 @@
+
+[
+  {
+    "package": "gnome-network-displays",
+    "licenses": [{"name": "GPL-3.0-or-later"}]
+  },
+  {
+    "package": "gstreamer1.0-plugins-base",
+    "licenses": [{"name": "LGPL-2.1-or-later"}]
+  },
+  {
+    "package": "gstreamer1.0-plugins-good",
+    "licenses": [{"name": "LGPL-2.1-or-later"}]
+  },
+  {
+    "package": "gstreamer1.0-plugins-bad",
+    "licenses": [{"name": "LGPL-2.1-or-later"}]
+  },
+  {
+    "package": "gstreamer1.0-plugins-ugly",
+    "licenses": [{"name": "LGPL-2.1-or-later"}]
+  },
+  {
+    "package": "gstreamer1.0-libav",
+    "licenses": [{"name": "LGPL-2.1-or-later"}]
+  },
+  {
+    "package": "gstreamer1.0-vaapi",
+    "licenses": [{"name": "LGPL-2.1-or-later"}]
+  },
+  {
+    "package": "gstreamer1.0-pulseaudio",
+    "licenses": [{"name": "LGPL-2.1-or-later"}]
+  },
+  {
+    "package": "gstreamer1.0-x",
+    "licenses": [{"name": "LGPL-2.1-or-later"}]
+  },
+  {
+    "package": "gstreamer1.0-tools",
+    "licenses": [{"name": "LGPL-2.1-or-later"}]
+  },
+  {
+    "package": "libgstreamer-plugins-bad1.0-0",
+    "licenses": [{"name": "LGPL-2.1-or-later"}]
+  },
+  {
+    "package": "libgstrtspserver-1.0-0",
+    "licenses": [{"name": "LGPL-2.1-or-later"}]
+  },
+  {
+    "package": "libavcodec59",
+    "licenses": [{"name": "GPL-2.0-or-later"}]
+  },
+  {
+    "package": "libavformat59",
+    "licenses": [{"name": "GPL-2.0-or-later"}]
+  },
+  {
+    "package": "libavfilter8",
+    "licenses": [{"name": "GPL-2.0-or-later"}]
+  },
+  {
+    "package": "libavutil57",
+    "licenses": [{"name": "GPL-2.0-or-later"}]
+  },
+  {
+    "package": "libswresample4",
+    "licenses": [{"name": "GPL-2.0-or-later"}]
+  },
+  {
+    "package": "libswscale6",
+    "licenses": [{"name": "GPL-2.0-or-later"}]
+  },
+  {
+    "package": "libpostproc56",
+    "licenses": [{"name": "GPL-2.0-or-later"}]
+  },
+  {
+    "package": "libx264-164",
+    "licenses": [{"name": "GPL-2.0-or-later"}]
+  },
+  {
+    "package": "libopenh264-7",
+    "licenses": [{"name": "BSD-2-Clause"}]
+  },
+  {
+    "package": "libx265-199",
+    "licenses": [{"name": "GPL-2.0-or-later"}]
+  },
+  {
+    "package": "libavahi-gobject0",
+    "licenses": [{"name": "LGPL-2.1-or-later"}]
+  },
+  {
+    "package": "libavahi-client3",
+    "licenses": [{"name": "LGPL-2.1-or-later"}]
+  },
+  {
+    "package": "libpulse0",
+    "licenses": [{"name": "LGPL-2.1-or-later"}]
+  },
+  {
+    "package": "libpulse-mainloop-glib0",
+    "licenses": [{"name": "LGPL-2.1-or-later"}]
+  },
+  {
+    "package": "libspa-0.2-modules",
+    "licenses": [{"name": "MIT"}]
+  },
+  {
+    "package": "libzvbi0",
+    "licenses": [{"name": "LGPL-2.0-or-later"}]
+  },
+  {
+    "package": "libchromaprint1",
+    "licenses": [{"name": "LGPL-2.1-or-later"}]
+  },
+  {
+    "package": "libsrtp2-1",
+    "licenses": [{"name": "BSD-3-Clause"}]
+  },
+  {
+    "package": "libbs2b0",
+    "licenses": [{"name": "MIT"}]
+  },
+  {
+    "package": "libopenexr-3-1-30",
+    "licenses": [{"name": "BSD-3-Clause"}]
+  },
+  {
+    "package": "libimath-3-1-29",
+    "licenses": [{"name": "BSD-3-Clause"}]
+  },
+  {
+    "package": "libsrt1.5-gnutls",
+    "licenses": [{"name": "MPL-2.0"}]
+  },
+  {
+    "package": "liblrdf0",
+    "licenses": [{"name": "GPL-2.0-or-later"}]
+  },
+  {
+    "package": "libraptor2-0",
+    "licenses": [
+      {"name": "LGPL-2.1-or-later"},
+      {"name": "GPL-2.0-or-later"},
+      {"name": "Apache-2.0"}
+    ]
+  },
+  {
+    "package": "libyajl2",
+    "licenses": [{"name": "ISC"}]
+  },
+  {
+    "package": "libopenal1",
+    "licenses": [{"name": "LGPL-2.0-or-later"}]
+  },
+  {
+    "package": "libneon27",
+    "licenses": [{"name": "LGPL-2.0-or-later"}]
+  },
+  {
+    "package": "libspandsp2",
+    "licenses": [{"name": "LGPL-2.1-or-later"}]
+  },
+  {
+    "package": "libgme0",
+    "licenses": [{"name": "LGPL-2.1-or-later"}]
+  },
+  {
+    "package": "libgsm1",
+    "licenses": [{"name": "LicenseRef-GSM"}]
+  },
+  {
+    "package": "libwebrtc-audio-processing1",
+    "licenses": [{"name": "BSD-3-Clause"}]
+  },
+  {
+    "package": "vainfo",
+    "licenses": [{"name": "MIT"}]
+  },
+  {
+    "package": "libplacebo208",
+    "licenses": [{"name": "LGPL-2.1-or-later"}]
+  },
+  {
+    "package": "libvidstab1.1",
+    "licenses": [{"name": "GPL-2.0-or-later"}]
+  },
+  {
+    "package": "libzmq5",
+    "licenses": [{"name": "MPL-2.0"}]
+  },
+  {
+    "package": "libzimg2",
+    "licenses": [{"name": "WTFPL"}]
+  },
+  {
+    "package": "ocl-icd-libopencl1",
+    "licenses": [{"name": "BSD-2-Clause"}]
+  },
+  {
+    "package": "libcodec2-1.0",
+    "licenses": [{"name": "LGPL-2.1-or-later"}]
+  },
+  {
+    "package": "libshine3",
+    "licenses": [{"name": "LGPL-2.0-or-later"}]
+  },
+  {
+    "package": "libxvidcore4",
+    "licenses": [{"name": "GPL-2.0-or-later"}]
+  },
+  {
+    "package": "libnorm1",
+    "licenses": [{"name": "BSD-3-Clause"}]
+  },
+  {
+    "package": "libpgm-5.3-0",
+    "licenses": [{"name": "LGPL-2.1-or-later"}]
+  },
+  {
+    "package": "libflite1",
+    "licenses": [{"name": "LGPL-2.1-or-later"}]
+  }
+]

@@ -1,0 +1,6 @@
+GNOME Network Displays
+
+This is an experimental implementation of Wi-Fi Display (aka Miracast).
+The application will stream the selected monitor if the mutter screencast
+portal is available. If it is unavailable, a fallback to X11 based frame
+grabbing will happen. As such, it should work fine in almost all setups.

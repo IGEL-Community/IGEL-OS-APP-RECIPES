@@ -1,0 +1,341 @@
+#!/bin/bash
+
+# ============================================================
+# GNOME Network Displays
+# Repository-based FFmpeg and adaptive hardware encoding
+# ============================================================
+
+APP="/services/gnome_network_displays"
+LIB="$APP/usr/lib/x86_64-linux-gnu"
+PLUGIN_DIR="$LIB/gstreamer-1.0"
+APP_BIN="$APP/usr/bin/gnome-network-displays"
+
+# ============================================================
+# Logging
+# ============================================================
+
+CACHE_DIR="${XDG_CACHE_HOME:-$HOME/.cache}/gnome-network-displays"
+
+mkdir -p "$CACHE_DIR" || exit 1
+
+LOG="$CACHE_DIR/startup_network_disoplays.log"
+
+exec > >(tee "$LOG") 2>&1
+
+log() {
+    echo "$(date '+%Y-%m-%d %H:%M:%S') $*"
+}
+
+log "=================================================="
+log "Starting GNOME Network Displays"
+log "=================================================="
+
+id
+
+# ============================================================
+# Validate application directories
+# ============================================================
+
+if [ ! -d "$LIB" ]; then
+    log "[ERROR] Library directory not found: $LIB"
+    exit 1
+fi
+
+if [ ! -d "$PLUGIN_DIR" ]; then
+    log "[ERROR] Plugin directory not found: $PLUGIN_DIR"
+    exit 1
+fi
+
+if [ ! -x "$APP_BIN" ]; then
+    log "[ERROR] Application binary not found: $APP_BIN"
+    exit 1
+fi
+
+# ============================================================
+# Create isolated FFmpeg runtime directory
+# ============================================================
+
+FFMPEG_LIB=$(mktemp -d /tmp/gnd-ffmpeg.XXXXXX) || exit 1
+
+cleanup() {
+    rm -rf -- "$FFMPEG_LIB"
+}
+
+trap cleanup EXIT
+
+log "[INFO] Private runtime: $FFMPEG_LIB"
+
+# ============================================================
+# Link FFmpeg libraries and additional dependencies
+# ============================================================
+
+for file in \
+    "$LIB"/libavcodec.so* \
+    "$LIB"/libavfilter.so* \
+    "$LIB"/libavformat.so* \
+    "$LIB"/libavutil.so* \
+    "$LIB"/libavdevice.so* \
+    "$LIB"/libswresample.so* \
+    "$LIB"/libswscale.so* \
+    "$LIB"/libpostproc.so* \
+    "$LIB"/libplacebo.so* \
+    "$LIB"/libvidstab.so* \
+    "$LIB"/libzmq.so* \
+    "$LIB"/libzimg.so* \
+    "$LIB"/libOpenCL.so* \
+    "$LIB"/libcodec2.so* \
+    "$LIB"/libshine.so* \
+    "$LIB"/libxvidcore.so* \
+    "$LIB"/libshaderc.so* \
+    "$LIB"/libvulkan.so* \
+    "$LIB"/libsodium.so* \
+    "$LIB"/libpgm*.so* \
+    "$LIB"/libnorm.so*
+do
+    [ -e "$file" ] || continue
+
+    ln -sf "$file" "$FFMPEG_LIB/" || exit 1
+
+    log "[LIB] $(basename "$file")"
+done
+
+# ============================================================
+# Configure runtime environment
+# ============================================================
+
+export LD_LIBRARY_PATH="$FFMPEG_LIB"
+export GST_PLUGIN_PATH_1_0="$PLUGIN_DIR"
+export GST_REGISTRY="$FFMPEG_LIB/registry.bin"
+
+unset NETWORK_DISPLAYS_AAC_ENC
+unset NETWORK_DISPLAYS_H264_ENC
+
+log "LD_LIBRARY_PATH=$LD_LIBRARY_PATH"
+log "GST_PLUGIN_PATH_1_0=$GST_PLUGIN_PATH_1_0"
+log "GST_REGISTRY=$GST_REGISTRY"
+
+# ============================================================
+# Check GStreamer runtime
+# ============================================================
+
+log "===== GStreamer Runtime ====="
+
+command -v gst-inspect-1.0
+command -v gst-launch-1.0
+
+gst-inspect-1.0 --version
+
+# ============================================================
+# Check FFmpeg dependencies
+# ============================================================
+
+log "===== FFmpeg Dependencies ====="
+
+LIBAV_PLUGIN="$PLUGIN_DIR/libgstlibav.so"
+
+if [ ! -f "$LIBAV_PLUGIN" ]; then
+    log "[ERROR] GStreamer libav plugin missing"
+    exit 1
+fi
+
+LDD_OUTPUT=$(ldd "$LIBAV_PLUGIN" 2>&1)
+LDD_STATUS=$?
+
+echo "$LDD_OUTPUT"
+
+if [ "$LDD_STATUS" -ne 0 ]; then
+    log "[ERROR] Unable to inspect libav dependencies"
+    exit 1
+fi
+
+MISSING_LIBS=$(echo "$LDD_OUTPUT" | grep "not found" | sort -u)
+
+if [ -n "$MISSING_LIBS" ]; then
+
+    log "[ERROR] Missing FFmpeg dependencies:"
+    echo "$MISSING_LIBS"
+
+    log "[ERROR] AAC encoding cannot be initialized"
+    exit 1
+
+else
+
+    log "[OK] FFmpeg dependencies resolved"
+
+fi
+
+# ============================================================
+# Validate AAC encoder registration
+# ============================================================
+
+log "===== AAC Encoder Registration ====="
+
+if gst-inspect-1.0 avenc_aac >/dev/null; then
+
+    log "[OK] AAC encoder registered"
+
+else
+
+    log "[ERROR] AAC encoder not registered"
+    exit 1
+
+fi
+
+# ============================================================
+# Test AAC encoding
+# ============================================================
+
+log "===== AAC Encoding Test ====="
+
+if timeout 15 gst-launch-1.0 -q \
+    audiotestsrc num-buffers=50 \
+    ! audioconvert \
+    ! audioresample \
+    ! audio/x-raw,rate=48000,channels=2 \
+    ! avenc_aac bitrate=128000 \
+    ! aacparse \
+    ! fakesink
+then
+
+    export NETWORK_DISPLAYS_AAC_ENC=avenc_aac
+
+    log "[OK] AAC encoding successful"
+
+else
+
+    log "[ERROR] AAC encoding test failed"
+    exit 1
+
+fi
+
+# ============================================================
+# H264 encoder test function
+# ============================================================
+
+test_encoder() {
+
+    local encoder="$1"
+
+    log "[TEST] Checking encoder: $encoder"
+
+    if ! gst-inspect-1.0 "$encoder" >/dev/null 2>&1; then
+
+        log "[WARNING] Encoder not registered: $encoder"
+        return 1
+
+    fi
+
+    if timeout 15 gst-launch-1.0 -q \
+        videotestsrc num-buffers=60 \
+        ! video/x-raw,width=1920,height=1080,framerate=30/1 \
+        ! videoconvert \
+        ! "$encoder" \
+        ! h264parse \
+        ! fakesink
+    then
+
+        log "[OK] Encoder test successful: $encoder"
+        return 0
+
+    else
+
+        log "[WARNING] Encoder test failed: $encoder"
+        return 1
+
+    fi
+}
+
+# ============================================================
+# Hardware capability detection
+# ============================================================
+
+log "===== Hardware Detection ====="
+
+if command -v lspci >/dev/null 2>&1; then
+    lspci -nn | grep -Ei 'vga|display|3d'
+fi
+
+ls -l /dev/dri/ 2>/dev/null
+
+if command -v vainfo >/dev/null 2>&1; then
+
+    VAINFO_OUTPUT=$(vainfo 2>&1)
+
+    echo "$VAINFO_OUTPUT"
+
+    if echo "$VAINFO_OUTPUT" \
+        | grep -Eq 'VAProfileH264.*VAEntrypointEncSlice'
+    then
+
+        log "[OK] H264 hardware encoding supported"
+
+    else
+
+        log "[WARNING] H264 hardware capability not confirmed"
+
+    fi
+
+fi
+
+# ============================================================
+# Prefer hardware encoding
+# ============================================================
+
+log "===== Video Encoder Selection ====="
+
+if test_encoder vaapih264enc; then
+
+    export NETWORK_DISPLAYS_H264_ENC=vaapih264enc
+
+    log "[OK] VA-API hardware encoding selected"
+
+elif test_encoder x264enc; then
+
+    export NETWORK_DISPLAYS_H264_ENC=x264enc
+
+    log "[OK] x264 software fallback selected"
+
+elif test_encoder openh264enc; then
+
+    export NETWORK_DISPLAYS_H264_ENC=openh264enc
+
+    log "[OK] OpenH264 software fallback selected"
+
+else
+
+    log "[ERROR] No functional H264 encoder available"
+    exit 1
+
+fi
+
+# ============================================================
+# Final configuration
+# ============================================================
+
+log "=================================================="
+log "Final Encoder Configuration"
+log "=================================================="
+
+log "Audio encoder: $NETWORK_DISPLAYS_AAC_ENC"
+log "Video encoder: $NETWORK_DISPLAYS_H264_ENC"
+
+# ============================================================
+# Debug settings
+# ============================================================
+
+export G_MESSAGES_DEBUG=all
+export GST_DEBUG=2
+
+# ============================================================
+# Start application
+# ============================================================
+
+log "[INFO] Launching GNOME Network Displays"
+
+"$APP_BIN" "$@"
+
+RESULT=$?
+
+log "[INFO] Application exited with status $RESULT"
+
+exit "$RESULT"

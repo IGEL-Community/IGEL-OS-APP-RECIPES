@@ -1,0 +1,36 @@
+[
+  {
+    "source": ".*",
+    "excludes": [
+      "usr/share/applications.*",
+      "usr/share/doc.*",
+      "usr/share/man.*",
+      "usr/share/metainfo.*",
+      "usr/lib/x86_64-linux-gnu/gstreamer-1\\.0/libgstdvdread\\.so$",
+      "usr/lib/x86_64-linux-gnu/gstreamer-1\\.0/libgstfaad\\.so$",
+      "usr/lib/x86_64-linux-gnu/gstreamer-1\\.0/libgstfluidsynthmidi\\.so$",
+      "usr/lib/x86_64-linux-gnu/gstreamer-1\\.0/libgstkate\\.so$",
+      "usr/lib/x86_64-linux-gnu/gstreamer-1\\.0/libgstmodplug\\.so$",
+      "usr/lib/x86_64-linux-gnu/gstreamer-1\\.0/libgstmpeg2dec\\.so$",
+      "usr/lib/x86_64-linux-gnu/gstreamer-1\\.0/libgstmpeg2enc\\.so$",
+      "usr/lib/x86_64-linux-gnu/gstreamer-1\\.0/libgstmplex\\.so$",
+      "usr/lib/x86_64-linux-gnu/gstreamer-1\\.0/libgstmusepack\\.so$",
+      "usr/lib/x86_64-linux-gnu/gstreamer-1\\.0/libgstopenni2\\.so$",
+      "usr/lib/x86_64-linux-gnu/gstreamer-1\\.0/libgstqroverlay\\.so$",
+      "usr/lib/x86_64-linux-gnu/gstreamer-1\\.0/libgstresindvd\\.so$",
+      "usr/lib/x86_64-linux-gnu/gstreamer-1\\.0/libgstsid\\.so$",
+      "usr/lib/x86_64-linux-gnu/gstreamer-1\\.0/libgstsoundtouch\\.so$",
+      "usr/lib/x86_64-linux-gnu/gstreamer-1\\.0/libgsttimecode\\.so$",
+      "usr/lib/x86_64-linux-gnu/gstreamer-1\\.0/libgstvoaacenc\\.so$",
+      "usr/lib/x86_64-linux-gnu/gstreamer-1\\.0/libgstvoamrwbenc\\.so$",
+      "usr/lib/x86_64-linux-gnu/gstreamer-1\\.0/libgstwildmidi\\.so$",
+      "usr/lib/x86_64-linux-gnu/gstreamer-1\\.0/libgstzbar\\.so$",
+      "usr/lib/x86_64-linux-gnu/gstreamer-1\\.0/libgstzxing\\.so$",
+      "usr/lib/x86_64-linux-gnu/gstreamer-1\\.0/libgsta52dec\\.so$",
+      "usr/lib/x86_64-linux-gnu/gstreamer-1\\.0/libgstamrnb\\.so$",
+      "usr/lib/x86_64-linux-gnu/gstreamer-1\\.0/libgstamrwbdec\\.so$",
+      "usr/lib/x86_64-linux-gnu/gstreamer-1\\.0/libgstdirectfb\\.so$",
+      "usr/lib/x86_64-linux-gnu/gstreamer-1\\.0/libgstcdio\\.so$"
+    ]
+  }
+]

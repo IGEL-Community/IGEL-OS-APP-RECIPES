@@ -1,0 +1,24 @@
+{
+  "categories": [
+    "Miscellaneous"
+  ],
+  "icons": {
+    "app": "app.svg",
+    "monochrome": "monochrome.svg"
+  },
+  "name": "gnome_network_displays",
+  "author": "The IGEL community",
+  "vendor": "GNOME",
+  "rw_partition": {
+    "size": "small",
+    "flags": [
+      "compressed",
+      "prefer_btrfs"
+    ]
+  },
+  "release": "",
+  "summary": {
+    "en": "GNOME Network Displays (Community)"
+  },
+  "version": "0.90.5+3.1.5"
+}
