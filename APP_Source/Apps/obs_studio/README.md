@@ -2,6 +2,8 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
 
 # [OBS Studio](https://obsproject.com/)
 
+- Free and open source software for video recording and live streaming.
+
 ## Docker AppImage Builder
 
 - Unzip `docker-obs-build.zip`
