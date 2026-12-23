@@ -6,7 +6,7 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
 
 ## Docker AppImage Builder
 
-- Unzip `docker-obs-build.zip`
+- Unzip `docker-obs-studio-build.zip`
 - Run `build.sh`
 - Collect `OBS-Studio-VERSION-IGEL-x86_64.AppImage` from `dist` folder
 - Zip AppImage into `OBS-Studio.AppImage.zip`
