@@ -1,0 +1,23 @@
+{
+  "categories": [
+    "Miscellaneous"
+  ],
+  "icons": {
+    "app": "app.svg",
+    "monochrome": "monochrome.svg"
+  },
+  "name": "obs_studio",
+  "author": "The IGEL community",
+  "vendor": "OBS Project",
+  "rw_partition": {
+    "size": "large",
+    "flags": [
+      "compressed"
+    ]
+  },
+  "release": "",
+  "summary": {
+    "en": "OBS Studio (Community)"
+  },
+  "version": "33.0.3+1.0"
+}

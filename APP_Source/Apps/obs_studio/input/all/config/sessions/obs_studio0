@@ -1,0 +1,3 @@
+#!/bin/bash
+
+/services/obs_studio/usr/bin/OBS-Studio-*-IGEL-x86_64.AppImage

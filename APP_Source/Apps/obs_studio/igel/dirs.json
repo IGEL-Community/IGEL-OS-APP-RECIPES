@@ -1,0 +1,12 @@
+[
+    {
+      "path": "/userhome/.config/obs-studio",
+      "persistent": true,
+      "owner": "777:100"
+    },
+    {
+      "path": "/userhome/OBS-Studio",
+      "persistent": true,
+      "owner": "777:100"
+    }
+]

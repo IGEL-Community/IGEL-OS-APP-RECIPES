@@ -1,0 +1,17 @@
+<sessions>
+	<obs_studio%>
+		extends_base=<sessions.base%>
+		node_action=<wm_postsetup>
+	</obs_studio%>
+  <obs_studio0>
+		<name_localized>
+			displayname[en_us]=<OBS Studio>
+		</name_localized>
+		<icon>
+            value=</services/obs_studio/.icons/app.svg>
+		</icon>
+		<type>
+			displayname[en_us]=<Misc>
+		</type>
+  </obs_studio0>
+</sessions>
